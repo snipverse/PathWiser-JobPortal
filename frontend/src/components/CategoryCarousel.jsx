@@ -11,7 +11,8 @@ const category = [
     "Backend Developer",
     "Data Science",
     "Graphic Designer",
-    "FullStack Developer"
+    "FullStack Developer",
+    "Blockchain Developer"
 ]
 
 const CategoryCarousel = () => {

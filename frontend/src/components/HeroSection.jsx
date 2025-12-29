@@ -43,7 +43,7 @@ const HeroSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-sm xs:text-base sm:text-lg text-gray-600 mb-6 sm:mb-8 text-center max-w-xs xs:max-w-md sm:max-w-2xl"
-            >Connect with top companies and discover opportunities that match your skills. Your next career move is just one search away.</motion.p>
+            >Connect with top companies including Web3 innovators and discover opportunities that match your skills. Your next career move is just one search away.</motion.p>
             <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}

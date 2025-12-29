@@ -8,6 +8,7 @@ const Footer = () => {
             <div className="mb-2 sm:mb-0 text-center sm:text-left">
               <h2 className="text-lg sm:text-xl font-bold text-blue-700">PathWiser</h2>
               <p className="text-xs sm:text-sm text-gray-500">© {new Date().getFullYear()} Your Company. All rights reserved. Made in India with ❤️</p>
+              <p className="text-xs sm:text-sm text-gray-400 mt-1">Proud supporter of ETHGlobal hackathons 🚀</p>
           </div>
             <div className="flex space-x-4 mt-2 sm:mt-0 justify-center">
             <a href="https://facebook.com" className="hover:text-blue-600 transition-colors" aria-label="Facebook">
