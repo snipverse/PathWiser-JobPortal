@@ -39,7 +39,12 @@ const Navbar = () => {
                         {/* Brand Icon: Briefcase or similar Lucide icon */}
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m-7-8h8a2 2 0 012 2v8a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2z" /></svg>
                     </div>
-                    <span className="text-xl sm:text-2xl font-bold text-gray-900">Path<span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Wiser</span></span>
+                    <span className="text-xl sm:text-2xl font-bold text-gray-900">
+                        Hire
+                        <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                            ly
+                        </span>
+                    </span>
                 </Link>
                 {/* Hamburger for mobile */}
                 <button className="sm:hidden flex items-center ml-2 p-2 rounded-md hover:bg-blue-50 focus:outline-none" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
@@ -177,7 +182,7 @@ const Navbar = () => {
                     </div>
                 )}
             </nav>
-    </header>
+        </header>
     )
 }
 

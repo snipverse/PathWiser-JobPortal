@@ -10,7 +10,6 @@ import { USER_API_END_POINT } from '@/utils/constant'
 import { toast } from 'sonner'
 import { useDispatch, useSelector } from 'react-redux'
 import { setLoading, setUser } from '@/redux/authSlice'
-import { Loader2 } from 'lucide-react'
 
 const Login = () => {
     const [input, setInput] = useState({
@@ -18,7 +17,7 @@ const Login = () => {
         password: "",
         role: "",
     });
-    const { loading,user } = useSelector(store => store.auth);
+    const { loading, user } = useSelector(store => store.auth);
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
@@ -39,9 +38,9 @@ const Login = () => {
                 dispatch(setUser(res.data.user));
                 // Redirect admin to /admin, others to home
                 if (res.data.user.role === 'admin') {
-                  navigate("/admin");
+                    navigate("/admin");
                 } else {
-                  navigate("/");
+                    navigate("/");
                 }
                 toast.success(res.data.message);
             }
@@ -120,9 +119,7 @@ const Login = () => {
                             </div>
                         </RadioGroup>
                     </div>
-                    {
-                        loading ? <Button className="w-full my-4"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full my-4">Login</Button>
-                    }
+                    <Button type="submit" disabled={loading} className="w-full my-4">{loading ? "Loading..." : "Login"}</Button>
                     <span className='text-sm'>Don&apos;t have an account? <Link to="/signup" className='text-blue-600'>Signup</Link></span>
                 </form>
             </div>

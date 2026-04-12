@@ -63,7 +63,7 @@ export const register = async (req, res) => {
 
         // Auto-login after signup
         const tokenData = { userId: newUser._id };
-        const token = jwt.sign(tokenData, process.env.SECRET_KEY, { expiresIn: '1d' });
+        const token = jwt.sign(tokenData, process.env.SECRET_KEY, { expiresIn: process.env.JWT_EXPIRES_IN });
 
         return res.status(201)
             .cookie("token", token, {
@@ -105,7 +105,7 @@ export const login = async (req, res) => {
         if (role !== user.role) return res.status(400).json({ message: "Account doesn't exist with current role.", success: false });
 
         const tokenData = { userId: user._id };
-        const token = jwt.sign(tokenData, process.env.SECRET_KEY, { expiresIn: '1d' });
+        const token = jwt.sign(tokenData, process.env.SECRET_KEY, { expiresIn: process.env.JWT_EXPIRES_IN });
 
         const userData = {
             _id: user._id,

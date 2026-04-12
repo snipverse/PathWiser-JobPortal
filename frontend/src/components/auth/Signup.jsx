@@ -21,7 +21,7 @@ const Signup = () => {
         file: null
     });
     const [errors, setErrors] = useState({});
-    const {user} = useSelector(store=>store.auth);
+    const { user, loading } = useSelector(store => store.auth);
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -176,7 +176,7 @@ const Signup = () => {
                             </div>
                         </div>
                     </div>
-                    <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition-colors">Signup</button>
+                    <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition-colors disabled:opacity-70">{loading ? "Loading..." : "Signup"}</button>
                 </form>
             </div>
         </div>

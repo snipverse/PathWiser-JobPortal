@@ -53,7 +53,7 @@ router.patch("/application/:id", async (req, res) => {
   // Send status email if status changed
   if (application && application.applicant && application.applicant.email && application.job && application.job.title) {
     let subject = `Your application status for ${application.job.title} has been updated`;
-    let text = `Hi ${application.applicant.fullname || ''},\n\nYour application status for the job "${application.job.title}" is now: ${status}.\n\nRegards,\nPathWiser Team`;
+    let text = `Hi ${application.applicant.fullname || ''},\n\nYour application status for the job "${application.job.title}" is now: ${status}.\n\nRegards,\nHirely Team`;
     try {
       await sendStatusEmail(application.applicant.email, subject, text);
     } catch (e) {

@@ -132,7 +132,7 @@ export const updateStatus = async (req,res) => {
     const jobRole = jobDetails && jobDetails.title ? jobDetails.title : 'the job';
         if (applicant && (status.toLowerCase() === 'accepted' || status.toLowerCase() === 'rejected')) {
             const subject = `Your job application has been ${status.toLowerCase()}`;
-            const text = `Hello ${applicant.fullname},\n\nYour application for the role of ${jobRole} at ${companyName} has been ${status.toLowerCase()}.\n\nThank you for using PathWiser.`;
+            const text = `Hello ${applicant.fullname},\n\nYour application for the role of ${jobRole} at ${companyName} has been ${status.toLowerCase()}.\n\nThank you for using Hirely.`;
             try {
                 await sendStatusEmail(applicant.email, subject, text);
             } catch (emailErr) {

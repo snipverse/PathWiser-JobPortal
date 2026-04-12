@@ -5,6 +5,7 @@ const companySlice = createSlice({
     initialState:{
         singleCompany:null,
         companies:[],
+        companiesLoading:false,
         searchCompanyByText:"",
     },
     reducers:{
@@ -15,10 +16,13 @@ const companySlice = createSlice({
         setCompanies:(state,action) => {
             state.companies = action.payload;
         },
+        setCompaniesLoading:(state,action) => {
+            state.companiesLoading = action.payload;
+        },
         setSearchCompanyByText:(state,action) => {
             state.searchCompanyByText = action.payload;
         }
     }
 });
-export const {setSingleCompany, setCompanies,setSearchCompanyByText} = companySlice.actions;
+export const {setSingleCompany, setCompanies, setCompaniesLoading, setSearchCompanyByText} = companySlice.actions;
 export default companySlice.reducer;

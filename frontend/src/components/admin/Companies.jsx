@@ -5,7 +5,7 @@ import { Button } from '../ui/button'
 import CompaniesTable from './CompaniesTable'
 import { useNavigate } from 'react-router-dom'
 import useGetAllCompanies from '@/hooks/useGetAllCompanies'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { setSearchCompanyByText } from '@/redux/companySlice'
 
 const Companies = () => {
@@ -13,10 +13,11 @@ const Companies = () => {
     const [input, setInput] = useState("");
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const { companiesLoading } = useSelector(store => store.company);
 
-    useEffect(()=>{
+    useEffect(() => {
         dispatch(setSearchCompanyByText(input));
-    },[input, dispatch]);
+    }, [input, dispatch]);
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
             <Navbar />
@@ -36,7 +37,8 @@ const Companies = () => {
                         >New Company</Button>
                     </div>
                     <div className="overflow-x-auto">
-                        <CompaniesTable/>
+                        {companiesLoading && <p className="text-sm text-gray-600 mb-3">Loading...</p>}
+                        <CompaniesTable />
                     </div>
                 </div>
             </main>

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import Navbar from '../shared/Navbar'
 import { Input } from '../ui/input'
-import { Button } from '../ui/button' 
-import { useNavigate } from 'react-router-dom' 
-import { useDispatch } from 'react-redux' 
+import { Button } from '../ui/button'
+import { useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import AdminJobsTable from './AdminJobsTable'
 import useGetAllAdminJobs from '@/hooks/useGetAllAdminJobs'
 import { setSearchJobByText } from '@/redux/jobSlice'
@@ -13,6 +13,7 @@ const AdminJobs = () => {
   const [input, setInput] = useState("");
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { loadingAdminJobs } = useSelector(store => store.job);
 
   useEffect(() => {
     dispatch(setSearchJobByText(input));
@@ -36,6 +37,7 @@ const AdminJobs = () => {
             >New Jobs</Button>
           </div>
           <div className="overflow-x-auto">
+            {loadingAdminJobs && <p className="text-sm text-gray-600 mb-3">Loading...</p>}
             <AdminJobsTable />
           </div>
         </div>

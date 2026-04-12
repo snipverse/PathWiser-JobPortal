@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 // const jobsArray = [1, 2, 3, 4, 5, 6, 7, 8];
 
 const Jobs = () => {
-    const { allJobs, searchedQuery } = useSelector(store => store.job);
+    const { allJobs, searchedQuery, loadingJobs } = useSelector(store => store.job);
     const [filterJobs, setFilterJobs] = useState(allJobs);
 
     // Helper to extract min/max from salary string like '₹22,00,000 - ₹35,00,000 per year (Depending on experience)'
@@ -65,6 +65,7 @@ const Jobs = () => {
                         <FilterCard />
                     </aside>
                     <section className="flex-1">
+                        {loadingJobs && <p className="text-sm text-gray-600 mb-3">Loading jobs...</p>}
                         {filterJobs.length <= 0 ? (
                             <span className="block text-base sm:text-lg text-gray-500 mt-8 sm:mt-12">Job not found</span>
                         ) : (
