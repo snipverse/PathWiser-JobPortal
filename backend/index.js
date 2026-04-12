@@ -24,7 +24,7 @@ app.use(cookieParser());
 const allowedOrigins = [
   'http://localhost:5173',
   'https://Hirely-one.vercel.app',
-  'https://Hirely-rho.vercel.app'
+  'https://Hirely-bzwz.onrender.com'
 ];
 
 app.use(cors({
